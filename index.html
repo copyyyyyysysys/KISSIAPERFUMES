@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kissia Perfumes | Perfumes Importados em Tefé, AM</title>
+    <meta
+      name="description"
+      content="Kissia Perfumes — Loja de perfumes importados em Tefé, AM. Enviamos para todo o Amazonas com cálculo de frete PAC e SEDEX e pedido direto pelo WhatsApp."
+    />
+    <link rel="canonical" href="https://kissiaperfumes.pages.dev/" />
+    <link rel="icon" type="image/webp" href="/assets/logo-kissia-sm.webp" />
+    <link rel="preload" as="image" type="image/webp" href="/assets/logo-kissia.webp" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content="Kissia Perfumes | Loja de Perfumes Importados em Tefé, AM" />
+    <meta
+      property="og:description"
+      content="Catálogo de perfumes importados em Tefé, AM. Enviamos para todo o Amazonas."
+    />
+    <meta property="og:url" content="https://kissiaperfumes.pages.dev/" />
+    <meta property="og:image" content="https://kissiaperfumes.pages.dev/assets/logo-kissia.webp" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Kissia Perfumes | Tefé, AM" />
+    <meta name="twitter:description" content="Loja de perfumes importados em Tefé, AM. Enviamos para todo o Amazonas." />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Store",
+        "name": "Kissia Perfumes",
+        "description": "Loja de perfumes importados em Tefé, AM. Enviamos para todo o Amazonas.",
+        "url": "https://kissiaperfumes.pages.dev/",
+        "image": "https://kissiaperfumes.pages.dev/assets/logo-kissia.webp",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Tefé",
+          "addressRegion": "AM",
+          "addressCountry": "BR"
+        },
+        "areaServed": {
+          "@type": "State",
+          "name": "Amazonas"
+        },
+        "sameAs": [
+          "https://www.instagram.com/kissia_perfumes__importados/"
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <header class="site-header" id="site-header">
+      <div class="header-inner">
+        <a href="#topo" class="brand-link" aria-label="Kissia Perfumes — Início">
+          <img
+            src="/assets/logo-kissia-sm.webp"
+            alt="Logo Kissia Perfumes"
+            width="38"
+            height="38"
+            class="brand-bubble"
+            decoding="async"
+          />
+          <span class="brand-text">
+            <strong>Kissia Perfumes</strong>
+            <span>Tefé, AM</span>
+          </span>
+        </a>
+
+        <nav class="desktop-nav" aria-label="Navegação principal">
+          <a href="#catalogo">Catálogo</a>
+          <a href="#como-pedir">Como pedir</a>
+          <a href="#duvidas">Dúvidas</a>
+        </nav>
+
+        <div class="header-actions">
+          <a
+            href="https://www.instagram.com/kissia_perfumes__importados/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="icon-btn"
+            aria-label="Instagram Kissia Perfumes"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+              <circle cx="12" cy="12" r="4.2" />
+              <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+            </svg>
+          </a>
+
+          <button type="button" class="cart-trigger" id="open-cart-btn" aria-label="Abrir pedido">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M6 7h12l-1 12H7L6 7z" />
+              <path d="M9 7a3 3 0 0 1 6 0" />
+            </svg>
+            <span class="cart-label">Pedido</span>
+            <span class="cart-badge" id="cart-count">0</span>
+          </button>
+
+          <a
+            href="https://wa.me/559784251653"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-shiny desktop-only-cta"
+          >
+            <span>WhatsApp</span>
+          </a>
+
+          <button
+            type="button"
+            class="menu-toggle"
+            id="menu-toggle-btn"
+            aria-label="Abrir menu"
+            aria-expanded="false"
+            aria-controls="mobile-menu"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="mobile-menu" id="mobile-menu" aria-hidden="true" inert>
+      <div class="mobile-menu-top">
+        <span class="mobile-menu-brand">Kissia Perfumes</span>
+        <button type="button" class="icon-btn" id="menu-close-btn" aria-label="Fechar menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <nav class="mobile-menu-links" aria-label="Menu móvel">
+        <a href="#catalogo" class="mobile-nav-link">Catálogo por categoria</a>
+        <a href="#como-pedir" class="mobile-nav-link">Como pedir e calcular frete</a>
+        <a href="#duvidas" class="mobile-nav-link">Dúvidas frequentes</a>
+      </nav>
+      <div class="mobile-menu-footer">
+        <a
+          href="https://wa.me/559784251653"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-shiny btn-full"
+        >
+          <span>Falar no WhatsApp</span>
+        </a>
+        <a
+          href="https://www.instagram.com/kissia_perfumes__importados/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-outline btn-full"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+            <circle cx="12" cy="12" r="4.2" />
+            <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+          </svg>
+          <span>Instagram</span>
+        </a>
+      </div>
+    </div>
+
+    <main id="topo">
+      <section class="hero-section" id="hero-section">
+        <canvas id="three-hero-canvas" class="hero-canvas" aria-hidden="true"></canvas>
+        <div class="hero-aura" aria-hidden="true"></div>
+
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="hero-kicker reveal-hero">Loja de perfumes importados · Tefé, AM</p>
+            <h1 class="hero-title reveal-hero">
+              Kissia Perfumes
+            </h1>
+            <p class="hero-subtitle reveal-hero">
+              Fragrâncias importadas selecionadas com atendimento direto em Tefé, AM. Enviamos para todo o Amazonas.
+            </p>
+
+            <div class="hero-cta-row reveal-hero">
+              <a href="#catalogo" class="btn-shiny">
+                <span>Explorar catálogo</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M5 12h14M13 5l7 7-7 7" />
+                </svg>
+              </a>
+              <a
+                href="https://wa.me/559784251653"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-outline"
+              >
+                <span>Atendimento no WhatsApp</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="hero-visual reveal-hero">
+            <div class="logo-halo" aria-hidden="true"></div>
+            <div class="logo-bubble-frame">
+              <img
+                src="/assets/logo-kissia.webp"
+                alt="Selo dourado Kissia Perfumes Importados"
+                width="280"
+                height="280"
+                fetchpriority="high"
+                decoding="async"
+                class="hero-logo-img"
+              />
+            </div>
+            <p class="hero-origin-tag">Tefé, AM · Enviamos para todo o Amazonas</p>
+          </div>
+        </div>
+        <div class="gold-hairline" aria-hidden="true"></div>
+      </section>
+
+      <section class="catalog-root" id="catalogo" aria-live="polite">
+        <div class="container">
+          <header class="section-header reveal-section">
+            <h2 class="section-title">Catálogo por Categoria</h2>
+            <p class="section-subtitle">
+              Deslize cada faixa lateralmente para conferir os perfumes importados, tamanhos disponíveis e cálculo de frete.
+            </p>
+          </header>
+        </div>
+
+        <div id="catalog-categories" class="categories-stack">
+          <div class="container">
+            <div class="catalog-loading">Carregando fragrâncias disponíveis...</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="steps-section" id="como-pedir">
+        <div class="container">
+          <header class="section-header reveal-section">
+            <h2 class="section-title">Como funciona seu pedido</h2>
+            <p class="section-subtitle">
+              Do catálogo direto para o seu WhatsApp, sem cadastro obrigatório e com envio para todo o Amazonas.
+            </p>
+          </header>
+
+          <div class="progressive-flow" id="progressive-flow">
+            <div class="flow-rail-col" aria-hidden="true">
+              <div class="flow-rail-track">
+                <div class="flow-rail-fill" id="flow-rail-fill"></div>
+              </div>
+            </div>
+
+            <div class="flow-items">
+              <article class="flow-step" data-step="0">
+                <span class="flow-node" aria-hidden="true"></span>
+                <div class="flow-number">01</div>
+                <div class="flow-content">
+                  <h3>Escolha o perfume e o tamanho</h3>
+                  <p>Toque em qualquer frasco para ver os detalhes, escolher o volume disponível e comprar direto ou montar seu pedido.</p>
+                </div>
+              </article>
+
+              <article class="flow-step" data-step="1">
+                <span class="flow-node" aria-hidden="true"></span>
+                <div class="flow-number">02</div>
+                <div class="flow-content">
+                  <h3>Calcule o frete PAC ou SEDEX</h3>
+                  <p>Informe seu CEP dentro do produto ou no carrinho para consultar os prazos e valores dos Correios no servidor.</p>
+                </div>
+              </article>
+
+              <article class="flow-step" data-step="2">
+                <span class="flow-node" aria-hidden="true"></span>
+                <div class="flow-number">03</div>
+                <div class="flow-content">
+                  <h3>Envie o resumo no WhatsApp</h3>
+                  <p>O catálogo gera uma mensagem completa com itens, tamanhos, quantidades, frete e total verificado direto no WhatsApp.</p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+        <div class="gold-hairline" aria-hidden="true"></div>
+      </section>
+
+      <section class="faq-section" id="duvidas">
+        <div class="container">
+          <header class="section-header reveal-section">
+            <h2 class="section-title">Dúvidas Frequentes</h2>
+            <p class="section-subtitle">
+              Informações diretas sobre envio, atendimento e pedidos na Kissia Perfumes.
+            </p>
+          </header>
+
+          <div class="faq-list" id="faq-list">
+            <details class="faq-item">
+              <summary>A Kissia Perfumes envia para todo o Amazonas?</summary>
+              <p>Sim. Nossa base fica em Tefé, AM, e enviamos para todo o Amazonas via PAC e SEDEX dos Correios ou atendimento combinado pelo WhatsApp.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Como funciona o botão Comprar agora e o Carrinho?</summary>
+              <p>Em Comprar agora você seleciona o tamanho e envia o item direto para o WhatsApp. No carrinho você reúne vários perfumes em uma única mensagem.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Preciso criar conta para fazer um pedido?</summary>
+              <p>Não. O catálogo é 100% aberto, sem login e sem cadastro prévio.</p>
+            </details>
+            <details class="faq-item">
+              <summary>E se o cálculo de frete automático estiver indisponível para um item?</summary>
+              <p>Quando o item ainda não tiver peso ou CEP de origem configurado, exibimos um botão direto para consultar o frete exato pelo WhatsApp.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="gold-hairline" aria-hidden="true"></div>
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <img
+            src="/assets/logo-kissia-sm.webp"
+            alt="Logo Kissia Perfumes"
+            width="52"
+            height="52"
+            loading="lazy"
+            decoding="async"
+            class="brand-bubble"
+          />
+          <div>
+            <p class="footer-name">Kissia Perfumes</p>
+            <p class="footer-meta">Loja de perfumes importados · Tefé, AM · Enviamos para todo o Amazonas</p>
+          </div>
+        </div>
+
+        <div class="footer-actions">
+          <a
+            href="https://wa.me/559784251653"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-shiny"
+          >
+            <span>Pedir pelo WhatsApp</span>
+          </a>
+          <a
+            href="https://www.instagram.com/kissia_perfumes__importados/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="icon-btn"
+            aria-label="Instagram Kissia Perfumes"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+              <circle cx="12" cy="12" r="4.2" />
+              <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Modal de Produto -->
+    <div class="modal-backdrop" id="product-modal" role="dialog" aria-modal="true" aria-labelledby="modal-product-title" hidden>
+      <div class="modal-panel">
+        <button type="button" class="icon-btn modal-close" id="modal-close-btn" aria-label="Fechar produto">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+
+        <div class="modal-grid">
+          <div class="modal-media">
+            <img id="modal-image" src="/assets/logo-kissia.webp" alt="Foto do perfume" width="420" height="560" />
+          </div>
+
+          <div class="modal-body">
+            <p class="modal-brand" id="modal-brand"></p>
+            <h3 class="modal-title" id="modal-product-title"></h3>
+            <p class="modal-price" id="modal-price"></p>
+            <p class="modal-description" id="modal-description"></p>
+
+            <div class="modal-sizes-wrap">
+              <span class="field-label">Tamanho disponível (obrigatório)</span>
+              <div class="size-pills" id="modal-sizes"></div>
+              <p class="field-error" id="modal-size-error" role="alert" hidden>
+                Escolha um tamanho antes de continuar.
+              </p>
+            </div>
+
+            <div class="modal-actions">
+              <button type="button" class="btn-shiny" id="modal-buy-now-btn">
+                <span>Comprar agora</span>
+              </button>
+              <button type="button" class="btn-outline" id="modal-add-cart-btn">
+                <span>Adicionar ao pedido</span>
+              </button>
+            </div>
+
+            <div class="shipping-box">
+              <span class="field-label">Calcular frete (PAC e SEDEX)</span>
+              <form id="modal-shipping-form" class="cep-form">
+                <input
+                  type="text"
+                  id="modal-cep-input"
+                  inputmode="numeric"
+                  maxlength="9"
+                  placeholder="00000-000"
+                  aria-label="CEP de entrega"
+                />
+                <button type="submit" class="btn-outline btn-compact">Calcular</button>
+              </form>
+              <div id="modal-shipping-result" class="shipping-result" aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Drawer do Carrinho -->
+    <aside class="cart-drawer-backdrop" id="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-title" hidden>
+      <div class="cart-drawer-panel">
+        <div class="cart-header">
+          <div>
+            <h2 id="cart-title">Seu Pedido</h2>
+            <p class="cart-sub">Totais conferidos no servidor antes do envio</p>
+          </div>
+          <button type="button" class="icon-btn" id="close-cart-btn" aria-label="Fechar pedido">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M18 6L6 18M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="cart-items" id="cart-items-container"></div>
+
+        <div class="cart-footer">
+          <div class="shipping-box">
+            <span class="field-label">Frete do pedido (opcional)</span>
+            <form id="cart-shipping-form" class="cep-form">
+              <input
+                type="text"
+                id="cart-cep-input"
+                inputmode="numeric"
+                maxlength="9"
+                placeholder="00000-000"
+                aria-label="CEP de entrega do pedido"
+              />
+              <button type="submit" class="btn-outline btn-compact">Calcular</button>
+            </form>
+            <div id="cart-shipping-result" class="shipping-result" aria-live="polite"></div>
+          </div>
+
+          <div class="cart-totals" id="cart-totals"></div>
+
+          <button type="button" class="btn-shiny btn-full" id="cart-whatsapp-btn">
+            <span>Enviar pedido no WhatsApp</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

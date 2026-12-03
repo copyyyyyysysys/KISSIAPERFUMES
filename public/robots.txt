@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kissiaperfumes.pages.dev/sitemap.xml
