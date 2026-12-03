@@ -412,17 +412,17 @@ button {
   width: 100%;
 }
 
-/* Hero Section com sequência vertical chamativa e um botão principal */
+/* Hero Section: espaçamento mínimo 48px mobile / 80px desktop antes do divisor, 100% centralizada */
 .hero-section {
   position: relative;
-  padding: 96px 0 60px;
+  padding: 96px 0 0;
   overflow: hidden;
   background: var(--black-bg);
 }
 
 @media (min-width: 768px) {
   .hero-section {
-    padding: 124px 0 76px;
+    padding: 120px 0 0;
   }
 }
 
@@ -447,13 +447,22 @@ button {
   align-items: center;
   text-align: center;
   gap: 24px;
+  padding-bottom: 56px;
+}
+
+@media (min-width: 768px) {
+  .hero-stack {
+    padding-bottom: 88px;
+  }
 }
 
 .hero-visual {
   position: relative;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: 16px;
 }
 
 .logo-halo {
@@ -461,27 +470,44 @@ button {
   width: 280px;
   height: 280px;
   border-radius: 9999px;
-  background: radial-gradient(circle, rgba(201, 157, 78, 0.28) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(201, 157, 78, 0.24) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.logo-bubble-outer {
+  position: relative;
+  width: 212px;
+  height: 212px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (min-width: 768px) {
+  .logo-bubble-outer {
+    width: 260px;
+    height: 260px;
+  }
+}
+
+.logo-ring-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
   pointer-events: none;
 }
 
 .logo-bubble-frame {
   position: relative;
-  width: 204px;
-  height: 204px;
+  width: calc(100% - 14px);
+  height: calc(100% - 14px);
   border-radius: 9999px;
-  border: 2px solid var(--gold-main);
-  padding: 5px;
+  padding: 4px;
   background: var(--black-bg);
-  box-shadow: 0 20px 60px rgba(201, 157, 78, 0.24);
+  box-shadow: 0 20px 60px rgba(201, 157, 78, 0.22);
   overflow: hidden;
-}
-
-@media (min-width: 768px) {
-  .logo-bubble-frame {
-    width: 252px;
-    height: 252px;
-  }
 }
 
 .hero-logo-img {
@@ -491,11 +517,24 @@ button {
   object-fit: cover;
 }
 
+.hero-origin-tag {
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--white-soft);
+  text-align: center;
+}
+
 .hero-copy {
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
+  width: 100%;
+}
+
+.hero-mask {
+  overflow: hidden;
 }
 
 .hero-kicker {
@@ -505,6 +544,7 @@ button {
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--gold-bright);
+  text-align: center;
 }
 
 .hero-title {
@@ -527,7 +567,18 @@ button {
 
 .hero-cta-row {
   display: flex;
+  flex-wrap: nowrap;
   justify-content: center;
+  gap: 12px;
+  width: 100%;
+  max-width: 380px;
+}
+
+.hero-cta-row .btn-shiny,
+.hero-cta-row .btn-outline {
+  flex: 1 1 0;
+  min-width: 138px;
+  padding: 12px 16px;
 }
 
 /* Títulos e subtítulos de seção sempre centralizados */
@@ -695,41 +746,28 @@ button {
   color: var(--white-soft);
 }
 
-/* Footer com único botão WhatsApp */
+/* Footer sempre centralizado em mobile e desktop */
 .site-footer {
   background: var(--black-bg);
   padding-bottom: 36px;
 }
 
 .footer-inner {
-  padding-top: 32px;
+  padding-top: 36px;
   display: flex;
   flex-direction: column;
   gap: 20px;
   align-items: center;
   text-align: center;
-  justify-content: space-between;
-}
-
-@media (min-width: 768px) {
-  .footer-inner {
-    flex-direction: row;
-    text-align: left;
-  }
+  justify-content: center;
 }
 
 .footer-brand {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 12px;
-}
-
-@media (min-width: 768px) {
-  .footer-brand {
-    flex-direction: row;
-    gap: 14px;
-  }
+  text-align: center;
+  gap: 10px;
 }
 
 .footer-name {
@@ -737,17 +775,20 @@ button {
   font-size: 1.2rem;
   font-weight: 700;
   color: var(--gold-bright);
+  text-align: center;
 }
 
 .footer-meta {
   margin: 0;
   font-size: 0.88rem;
   color: var(--white-soft);
+  text-align: center;
 }
 
 .footer-actions {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 12px;
 }
 

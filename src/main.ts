@@ -649,43 +649,85 @@ function initMotion(reducedMotion: boolean): void {
     });
   }
 
-  // Hero sequential entrance: logo -> title -> supporting phrase -> primary button
-  const heroTl = gsap.timeline({ defaults: { ease: 'power3.out', clearProps: 'transform,opacity' } });
-  heroTl
-    .from('.hero-seq-logo', {
-      opacity: 0,
-      scale: reducedMotion ? 1 : 0.92,
-      y: reducedMotion ? 0 : 18,
-      duration: 0.65,
-    })
-    .from(
-      '.hero-seq-title',
-      {
+  // Hero entrance (<= 1.8s total, content stays visible even if animation fails)
+  try {
+    const ring = document.getElementById('hero-gold-ring') as SVGCircleElement | null;
+    const ringLen = ring ? 2 * Math.PI * 129 : 811;
+    if (ring && !reducedMotion) {
+      gsap.set(ring, { strokeDasharray: ringLen, strokeDashoffset: ringLen });
+    }
+
+    const heroTl = gsap.timeline({
+      defaults: { ease: 'power3.out', clearProps: 'transform,opacity' },
+    });
+
+    if (reducedMotion) {
+      heroTl.from('.hero-seq-logo, .hero-seq-line, .hero-seq-sub, .hero-seq-btn-left, .hero-seq-btn-right', {
         opacity: 0,
-        y: reducedMotion ? 0 : 18,
-        duration: 0.55,
-        stagger: 0.08,
-      },
-      '-=0.35'
-    )
-    .from(
-      '.hero-seq-support',
-      {
-        opacity: 0,
-        y: reducedMotion ? 0 : 14,
-        duration: 0.5,
-      },
-      '-=0.3'
-    )
-    .from(
-      '.hero-seq-cta',
-      {
-        opacity: 0,
-        y: reducedMotion ? 0 : 12,
-        duration: 0.45,
-      },
-      '-=0.25'
-    );
+        duration: 0.4,
+      });
+    } else {
+      heroTl
+        .from(
+          '.hero-seq-logo',
+          {
+            scale: 0.84,
+            rotation: -8,
+            opacity: 0,
+            duration: 0.55,
+          },
+          0
+        )
+        .to(
+          ring,
+          {
+            strokeDashoffset: 0,
+            duration: 0.75,
+            ease: 'power2.out',
+          },
+          0.08
+        )
+        .from(
+          '.hero-seq-line',
+          {
+            yPercent: 105,
+            duration: 0.55,
+            stagger: 0.1,
+          },
+          0.28
+        )
+        .from(
+          '.hero-seq-sub',
+          {
+            x: -16,
+            opacity: 0,
+            duration: 0.45,
+            stagger: 0.08,
+          },
+          0.55
+        )
+        .from(
+          '.hero-seq-btn-left',
+          {
+            x: -14,
+            opacity: 0,
+            duration: 0.42,
+          },
+          0.8
+        )
+        .from(
+          '.hero-seq-btn-right',
+          {
+            x: 14,
+            opacity: 0,
+            duration: 0.42,
+          },
+          0.86
+        );
+    }
+  } catch {
+    // Keep hero visible on any animation fallback
+  }
 
   bindScrubSections(document, reducedMotion);
 }
