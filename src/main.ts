@@ -295,8 +295,12 @@ function openProductModal(product: ProductItem): void {
     sizesWrap.innerHTML = '';
   }
 
-  if (qtyWrap) qtyWrap.hidden = product.isUnique;
-  if (uniqueBadge) uniqueBadge.hidden = !product.isUnique;
+  const isUnique = product.isUnique === true;
+  if (qtyWrap) qtyWrap.hidden = isUnique;
+  if (uniqueBadge) {
+    uniqueBadge.hidden = !isUnique;
+    uniqueBadge.textContent = isUnique ? 'Peça única · Quantidade: 1' : '';
+  }
   if (qtyVal) qtyVal.textContent = '1';
 
   const scrollBody = modal.querySelector<HTMLElement>('.modal-scroll-body');
@@ -364,7 +368,7 @@ async function refreshCartServerQuote(): Promise<void> {
   itemsWrap.innerHTML = data.items
     .map((item, idx) => {
       const prodMeta = productsById.get(item.productId);
-      const isUnique = Boolean(prodMeta?.isUnique);
+      const isUnique = prodMeta?.isUnique === true;
       const sizeText = item.size ? `Tamanho: ${escapeHtml(item.size)} · ` : '';
       return `
       <div class="cart-item-row">
