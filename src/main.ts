@@ -170,7 +170,7 @@ function renderCatalog(categories: CategoryItem[], reducedMotion: boolean): void
   root.innerHTML = activeCategories
     .map(
       (cat) => `
-      <section class="category-section scrub-section" id="categoria-${escapeHtml(cat.slug)}">
+      <section class="category-section reveal-block" id="categoria-${escapeHtml(cat.slug)}">
         <div class="category-header">
           <h3 class="category-title">${escapeHtml(cat.name)}</h3>
         </div>
@@ -223,7 +223,8 @@ function renderCatalog(categories: CategoryItem[], reducedMotion: boolean): void
     });
   });
 
-  bindScrubSections(root, reducedMotion);
+  bindRevealBlocks(root, reducedMotion);
+  refreshTriggersAfterImages(root);
   ScrollTrigger.refresh();
 }
 
@@ -607,41 +608,62 @@ function initInteractions(): void {
   });
 }
 
-function bindScrubSections(scope: ParentNode, reducedMotion: boolean): void {
-  scope.querySelectorAll<HTMLElement>('.scrub-section').forEach((section) => {
-    if (section.dataset.scrubBound === '1') return;
-    section.dataset.scrubBound = '1';
+function refreshTriggersAfterImages(scope: ParentNode): void {
+  const images = Array.from(scope.querySelectorAll<HTMLImageElement>('img'));
+  for (const img of images) {
+    if (!img.complete) {
+      img.addEventListener('load', () => ScrollTrigger.refresh(), { once: true });
+      img.addEventListener('error', () => ScrollTrigger.refresh(), { once: true });
+    }
+  }
+}
 
-    gsap.fromTo(
-      section,
-      {
-        opacity: 0.15,
-        y: reducedMotion ? 0 : 36,
+function bindRevealBlocks(scope: ParentNode, reducedMotion: boolean): void {
+  scope.querySelectorAll<HTMLElement>('.reveal-block').forEach((block) => {
+    if (block.dataset.revealBound === '1') return;
+    block.dataset.revealBound = '1';
+
+    if (reducedMotion) {
+      block.style.opacity = '1';
+      block.style.transform = 'none';
+      return;
+    }
+
+    ScrollTrigger.create({
+      trigger: block,
+      start: 'top 85%',
+      once: true,
+      onEnter: () => {
+        gsap.fromTo(
+          block,
+          { opacity: 0, y: 20 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.68,
+            ease: 'power2.out',
+            clearProps: 'transform,opacity',
+            overwrite: 'auto',
+          }
+        );
       },
-      {
-        opacity: 1,
-        y: 0,
-        ease: 'none',
-        clearProps: 'transform,opacity',
-        scrollTrigger: {
-          trigger: section,
-          start: 'top 94%',
-          end: 'top 56%',
-          scrub: reducedMotion ? false : 0.6,
-          once: reducedMotion,
-        },
-      }
-    );
+    });
   });
 }
 
 function initMotion(reducedMotion: boolean): void {
   gsap.ticker.lagSmoothing(0);
 
-  if (!reducedMotion) {
+  const isTouchDevice =
+    window.matchMedia('(pointer: coarse)').matches ||
+    'ontouchstart' in window ||
+    navigator.maxTouchPoints > 0;
+
+  if (!reducedMotion && !isTouchDevice) {
     const lenis = new Lenis({
-      duration: 1.1,
+      duration: 1.0,
       smoothWheel: true,
+      syncTouch: false,
     });
     lenis.on('scroll', ScrollTrigger.update);
     gsap.ticker.add((time) => {
@@ -662,9 +684,9 @@ function initMotion(reducedMotion: boolean): void {
     });
 
     if (reducedMotion) {
-      heroTl.from('.hero-seq-logo, .hero-seq-line, .hero-seq-sub, .hero-seq-btn-left, .hero-seq-btn-right', {
-        opacity: 0,
-        duration: 0.4,
+      gsap.set('.hero-seq-logo, .hero-seq-line, .hero-seq-sub, .hero-seq-btn-left, .hero-seq-btn-right', {
+        opacity: 1,
+        clearProps: 'transform',
       });
     } else {
       heroTl
@@ -729,7 +751,13 @@ function initMotion(reducedMotion: boolean): void {
     // Keep hero visible on any animation fallback
   }
 
-  bindScrubSections(document, reducedMotion);
+  bindRevealBlocks(document, reducedMotion);
+  refreshTriggersAfterImages(document);
+
+  window.addEventListener('load', () => ScrollTrigger.refresh(), { once: true });
+  document.fonts?.ready.then(() => ScrollTrigger.refresh());
+  window.addEventListener('resize', () => ScrollTrigger.refresh(), { passive: true });
+  window.addEventListener('orientationchange', () => ScrollTrigger.refresh(), { passive: true });
 }
 
 async function bootstrap(): Promise<void> {
