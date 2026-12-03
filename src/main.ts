@@ -27,7 +27,11 @@ interface ProductItem {
   name: string;
   brand: string;
   priceCents: number;
+  sizeType: 'ml' | 'none';
   sizes: string[];
+  isUnique: boolean;
+  isFeatured: boolean;
+  sortOrder: number;
   weightGrams: number;
   lengthCm: number;
   widthCm: number;
@@ -111,6 +115,7 @@ let catalogCategories: CategoryItem[] = [];
 const productsById = new Map<string, ProductItem>();
 let activeModalProduct: ProductItem | null = null;
 let selectedSize: string | null = null;
+let modalQty = 1;
 let cartCep = '';
 let selectedShippingCode: '04510' | '04014' | undefined = undefined;
 let lastVerifiedCart: CartQuoteResponse | null = null;
@@ -200,9 +205,13 @@ function renderCatalog(categories: CategoryItem[], reducedMotion: boolean): void
                   <p class="product-brand">${escapeHtml(p.brand)}</p>
                   <h4 class="product-name">${escapeHtml(p.name)}</h4>
                   <p class="product-price">${escapeHtml(formatBRL(p.priceCents))}</p>
-                  <div class="product-sizes">
-                    ${p.sizes.map((s) => `<span class="size-chip">${escapeHtml(s)}</span>`).join('')}
-                  </div>
+                  ${
+                    p.sizeType !== 'none' && p.sizes.length > 0
+                      ? `<div class="product-sizes">
+                           ${p.sizes.map((s) => `<span class="size-chip">${escapeHtml(s)}</span>`).join('')}
+                         </div>`
+                      : ''
+                  }
                 </button>
               `;
             })
@@ -231,21 +240,28 @@ function renderCatalog(categories: CategoryItem[], reducedMotion: boolean): void
 function openProductModal(product: ProductItem): void {
   activeModalProduct = product;
   selectedSize = null;
+  modalQty = 1;
 
   const modal = document.getElementById('product-modal');
+  const topBrand = document.getElementById('modal-topbar-brand');
   const img = document.getElementById('modal-image') as HTMLImageElement | null;
   const brand = document.getElementById('modal-brand');
   const title = document.getElementById('modal-product-title');
   const price = document.getElementById('modal-price');
   const desc = document.getElementById('modal-description');
+  const sizesWrapSection = document.getElementById('modal-sizes-wrap');
   const sizesWrap = document.getElementById('modal-sizes');
   const sizeErr = document.getElementById('modal-size-error');
+  const qtyWrap = document.getElementById('modal-qty-wrap');
+  const qtyVal = document.getElementById('modal-qty-val');
+  const uniqueBadge = document.getElementById('modal-unique-badge');
   const shipResult = document.getElementById('modal-shipping-result');
 
   if (!modal || !img || !brand || !title || !price || !desc || !sizesWrap || !sizeErr || !shipResult) {
     return;
   }
 
+  if (topBrand) topBrand.textContent = product.brand;
   img.src = product.images[0]?.url || '/assets/logo-kissia.webp';
   img.alt = `${product.brand} ${product.name}`;
   brand.textContent = product.brand;
@@ -256,21 +272,35 @@ function openProductModal(product: ProductItem): void {
   sizeErr.hidden = true;
   shipResult.innerHTML = '';
 
-  sizesWrap.innerHTML = product.sizes
-    .map(
-      (s) =>
-        `<button type="button" class="size-pill" data-size="${escapeHtml(s)}">${escapeHtml(s)}</button>`
-    )
-    .join('');
+  const hasMlSizes = product.sizeType !== 'none' && product.sizes.length > 0;
+  if (sizesWrapSection) sizesWrapSection.hidden = !hasMlSizes;
 
-  sizesWrap.querySelectorAll<HTMLButtonElement>('.size-pill').forEach((pill) => {
-    pill.addEventListener('click', () => {
-      sizesWrap.querySelectorAll('.size-pill').forEach((p) => p.classList.remove('is-selected'));
-      pill.classList.add('is-selected');
-      selectedSize = pill.dataset.size || null;
-      sizeErr.hidden = true;
+  if (hasMlSizes) {
+    sizesWrap.innerHTML = product.sizes
+      .map(
+        (s) =>
+          `<button type="button" class="size-pill" data-size="${escapeHtml(s)}">${escapeHtml(s)}</button>`
+      )
+      .join('');
+
+    sizesWrap.querySelectorAll<HTMLButtonElement>('.size-pill').forEach((pill) => {
+      pill.addEventListener('click', () => {
+        sizesWrap.querySelectorAll('.size-pill').forEach((p) => p.classList.remove('is-selected'));
+        pill.classList.add('is-selected');
+        selectedSize = pill.dataset.size || null;
+        sizeErr.hidden = true;
+      });
     });
-  });
+  } else {
+    sizesWrap.innerHTML = '';
+  }
+
+  if (qtyWrap) qtyWrap.hidden = product.isUnique;
+  if (uniqueBadge) uniqueBadge.hidden = !product.isUnique;
+  if (qtyVal) qtyVal.textContent = '1';
+
+  const scrollBody = modal.querySelector<HTMLElement>('.modal-scroll-body');
+  if (scrollBody) scrollBody.scrollTop = 0;
 
   modal.hidden = false;
   document.body.style.overflow = 'hidden';
@@ -332,23 +362,30 @@ async function refreshCartServerQuote(): Promise<void> {
   lastVerifiedCart = data;
 
   itemsWrap.innerHTML = data.items
-    .map(
-      (item, idx) => `
+    .map((item, idx) => {
+      const prodMeta = productsById.get(item.productId);
+      const isUnique = Boolean(prodMeta?.isUnique);
+      const sizeText = item.size ? `Tamanho: ${escapeHtml(item.size)} · ` : '';
+      return `
       <div class="cart-item-row">
         <div class="cart-item-meta">
           <h4>${escapeHtml(item.brand)} — ${escapeHtml(item.name)}</h4>
-          <p>Tamanho: ${escapeHtml(item.size)} · Unitário: ${escapeHtml(formatBRL(item.unitPriceCents))}</p>
+          <p>${sizeText}Unitário: ${escapeHtml(formatBRL(item.unitPriceCents))} · Qtd: ${item.qty}</p>
           <p><strong>Subtotal: ${escapeHtml(formatBRL(item.subtotalCents))}</strong></p>
         </div>
         <div class="cart-qty-controls">
-          <button type="button" class="qty-btn" data-cart-act="dec" data-idx="${idx}" aria-label="Diminuir quantidade">−</button>
-          <span>${item.qty}</span>
-          <button type="button" class="qty-btn" data-cart-act="inc" data-idx="${idx}" aria-label="Aumentar quantidade">+</button>
+          ${
+            isUnique
+              ? ''
+              : `<button type="button" class="qty-btn" data-cart-act="dec" data-idx="${idx}" aria-label="Diminuir quantidade">−</button>
+                 <span>${item.qty}</span>
+                 <button type="button" class="qty-btn" data-cart-act="inc" data-idx="${idx}" aria-label="Aumentar quantidade">+</button>`
+          }
           <button type="button" class="qty-btn" data-cart-act="del" data-idx="${idx}" aria-label="Remover item">×</button>
         </div>
       </div>
-    `
-    )
+    `;
+    })
     .join('');
 
   itemsWrap.querySelectorAll<HTMLButtonElement>('.qty-btn').forEach((btn) => {
@@ -470,37 +507,59 @@ function initInteractions(): void {
     }
   });
 
+  document.getElementById('modal-qty-dec')?.addEventListener('click', () => {
+    if (!activeModalProduct || activeModalProduct.isUnique) return;
+    modalQty = Math.max(1, modalQty - 1);
+    const valEl = document.getElementById('modal-qty-val');
+    if (valEl) valEl.textContent = String(modalQty);
+  });
+
+  document.getElementById('modal-qty-inc')?.addEventListener('click', () => {
+    if (!activeModalProduct || activeModalProduct.isUnique) return;
+    modalQty = Math.min(50, modalQty + 1);
+    const valEl = document.getElementById('modal-qty-val');
+    if (valEl) valEl.textContent = String(modalQty);
+  });
+
   document.getElementById('modal-buy-now-btn')?.addEventListener('click', () => {
     if (!activeModalProduct) return;
     const sizeErr = document.getElementById('modal-size-error');
-    if (!selectedSize) {
+    const requiresSize = activeModalProduct.sizeType !== 'none' && activeModalProduct.sizes.length > 0;
+    if (requiresSize && !selectedSize) {
       if (sizeErr) sizeErr.hidden = false;
       return;
     }
-    const text = [
+    const qty = activeModalProduct.isUnique ? 1 : modalQty;
+    const subtotalCents = activeModalProduct.priceCents * qty;
+    const lines = [
       'Olá, Kissia Perfumes! Quero comprar agora:',
       `Produto: ${activeModalProduct.brand} — ${activeModalProduct.name}`,
-      `Tamanho: ${selectedSize}`,
-      `Preço: ${formatBRL(activeModalProduct.priceCents)}`,
-    ].join('\n');
-    window.open(`${WHATSAPP_BASE}?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
+      ...(requiresSize && selectedSize ? [`Tamanho: ${selectedSize}`] : []),
+      `Quantidade: ${qty}`,
+      `Unitário: ${formatBRL(activeModalProduct.priceCents)}`,
+      `Subtotal: ${formatBRL(subtotalCents)}`,
+    ];
+    window.open(`${WHATSAPP_BASE}?text=${encodeURIComponent(lines.join('\n'))}`, '_blank', 'noopener,noreferrer');
   });
 
   document.getElementById('modal-add-cart-btn')?.addEventListener('click', () => {
     if (!activeModalProduct) return;
     const sizeErr = document.getElementById('modal-size-error');
-    if (!selectedSize) {
+    const requiresSize = activeModalProduct.sizeType !== 'none' && activeModalProduct.sizes.length > 0;
+    if (requiresSize && !selectedSize) {
       if (sizeErr) sizeErr.hidden = false;
       return;
     }
+    const effectiveSize = requiresSize && selectedSize ? selectedSize : '';
+    const qtyToAdd = activeModalProduct.isUnique ? 1 : modalQty;
     const list = loadCart();
     const existing = list.find(
-      (i) => i.productId === activeModalProduct!.id && i.size === selectedSize
+      (i) => i.productId === activeModalProduct!.id && i.size === effectiveSize
     );
     if (existing) {
-      existing.qty = Math.min(50, existing.qty + 1);
+      existing.qty = activeModalProduct.isUnique ? 1 : Math.min(50, existing.qty + qtyToAdd);
     } else {
-      list.push({ productId: activeModalProduct.id, size: selectedSize, qty: 1 });
+      list.push({ productId: activeModalProduct.id, size: effectiveSize, qty: qtyToAdd });
     }
     saveCart(list);
     closeProductModal();
@@ -588,8 +647,9 @@ function initInteractions(): void {
 
     const lines: string[] = ['Olá, Kissia Perfumes! Segue meu pedido:', ''];
     lastVerifiedCart.items.forEach((item, index) => {
+      const sizeLabel = item.size ? ` (${item.size})` : '';
       lines.push(
-        `${index + 1}. ${item.brand} — ${item.name} (${item.size})`,
+        `${index + 1}. ${item.brand} — ${item.name}${sizeLabel}`,
         `   Qtd: ${item.qty} | Unitário: ${formatBRL(item.unitPriceCents)} | Subtotal: ${formatBRL(item.subtotalCents)}`
       );
     });

@@ -279,54 +279,69 @@
     <!-- Modal de Produto -->
     <div class="modal-backdrop" id="product-modal" role="dialog" aria-modal="true" aria-labelledby="modal-product-title" hidden>
       <div class="modal-panel">
-        <button type="button" class="icon-btn modal-close" id="modal-close-btn" aria-label="Fechar produto">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-            <path d="M18 6L6 18M6 6l12 12" />
-          </svg>
-        </button>
+        <div class="modal-topbar">
+          <span class="modal-topbar-brand" id="modal-topbar-brand">Kissia Perfumes</span>
+          <button type="button" class="icon-btn modal-close" id="modal-close-btn" aria-label="Fechar produto">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M18 6L6 18M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
 
-        <div class="modal-grid">
-          <div class="modal-media">
-            <img id="modal-image" src="/assets/logo-kissia.webp" alt="Foto do perfume" width="420" height="560" />
-          </div>
-
-          <div class="modal-body">
-            <p class="modal-brand" id="modal-brand"></p>
-            <h3 class="modal-title" id="modal-product-title"></h3>
-            <p class="modal-price" id="modal-price"></p>
-            <p class="modal-description" id="modal-description"></p>
-
-            <div class="modal-sizes-wrap">
-              <span class="field-label">Tamanho (obrigatório)</span>
-              <div class="size-pills" id="modal-sizes"></div>
-              <p class="field-error" id="modal-size-error" role="alert" hidden>
-                Escolha um tamanho antes de continuar.
-              </p>
+        <div class="modal-scroll-body">
+          <div class="modal-grid">
+            <div class="modal-media">
+              <img id="modal-image" src="/assets/logo-kissia.webp" alt="Foto do perfume" width="420" height="560" />
             </div>
 
-            <div class="modal-actions">
-              <button type="button" class="btn-shiny" id="modal-buy-now-btn">
-                <span>Comprar agora</span>
-              </button>
-              <button type="button" class="btn-outline" id="modal-add-cart-btn">
-                <span>Adicionar ao pedido</span>
-              </button>
-            </div>
+            <div class="modal-body">
+              <p class="modal-brand" id="modal-brand"></p>
+              <h3 class="modal-title" id="modal-product-title"></h3>
+              <p class="modal-price" id="modal-price"></p>
+              <p class="modal-description" id="modal-description"></p>
 
-            <div class="shipping-box">
-              <span class="field-label">Frete (PAC e SEDEX)</span>
-              <form id="modal-shipping-form" class="cep-form">
-                <input
-                  type="text"
-                  id="modal-cep-input"
-                  inputmode="numeric"
-                  maxlength="9"
-                  placeholder="00000-000"
-                  aria-label="CEP de entrega"
-                />
-                <button type="submit" class="btn-outline btn-compact">Calcular</button>
-              </form>
-              <div id="modal-shipping-result" class="shipping-result" aria-live="polite"></div>
+              <div class="modal-sizes-wrap" id="modal-sizes-wrap">
+                <span class="field-label">Tamanho (obrigatório)</span>
+                <div class="size-pills" id="modal-sizes"></div>
+                <p class="field-error" id="modal-size-error" role="alert" hidden>
+                  Escolha um tamanho antes de continuar.
+                </p>
+              </div>
+
+              <div class="modal-qty-wrap" id="modal-qty-wrap">
+                <span class="field-label">Quantidade</span>
+                <div class="modal-qty-controls">
+                  <button type="button" class="qty-btn modal-qty-btn" id="modal-qty-dec" aria-label="Diminuir quantidade">−</button>
+                  <span class="modal-qty-val" id="modal-qty-val">1</span>
+                  <button type="button" class="qty-btn modal-qty-btn" id="modal-qty-inc" aria-label="Aumentar quantidade">+</button>
+                </div>
+              </div>
+              <p class="unique-badge" id="modal-unique-badge" hidden>Peça única · Quantidade: 1</p>
+
+              <div class="modal-actions">
+                <button type="button" class="btn-shiny" id="modal-buy-now-btn">
+                  <span>Comprar agora</span>
+                </button>
+                <button type="button" class="btn-outline" id="modal-add-cart-btn">
+                  <span>Adicionar ao pedido</span>
+                </button>
+              </div>
+
+              <div class="shipping-box">
+                <span class="field-label">Frete (PAC e SEDEX)</span>
+                <form id="modal-shipping-form" class="cep-form">
+                  <input
+                    type="text"
+                    id="modal-cep-input"
+                    inputmode="numeric"
+                    maxlength="9"
+                    placeholder="00000-000"
+                    aria-label="CEP de entrega"
+                  />
+                  <button type="submit" class="btn-outline btn-compact">Calcular</button>
+                </form>
+                <div id="modal-shipping-result" class="shipping-result" aria-live="polite"></div>
+              </div>
             </div>
           </div>
         </div>
