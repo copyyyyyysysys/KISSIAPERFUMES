@@ -1,7 +1,7 @@
-import '@fontsource/cormorant-garamond/600.css';
 import '@fontsource/inter/400.css';
 import '@fontsource/inter/500.css';
 import '@fontsource/inter/600.css';
+import '@fontsource/inter/700.css';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
@@ -143,7 +143,7 @@ function renderShippingFallback(container: HTMLElement, message: string, whatsap
     <div class="shipping-fallback">
       <p style="margin:0;">${escapeHtml(message)}</p>
       <a href="${escapeHtml(whatsappUrl)}" target="_blank" rel="noopener noreferrer" class="btn-shiny btn-compact">
-        <span>Consultar frete no WhatsApp</span>
+        <span>WhatsApp</span>
       </a>
     </div>
   `;
@@ -163,11 +163,9 @@ function renderCatalog(categories: CategoryItem[]): void {
   if (categories.length === 0) {
     root.innerHTML = `
       <div class="container">
-        <div class="catalog-empty">
-          <h3>Vitrine em preparação</h3>
-          <p>As fragrâncias da Kissia Perfumes estão sendo atualizadas. Fale direto no WhatsApp para consultar disponibilidade imediata em Tefé, AM.</p>
+        <div class="category-empty-action">
           <a href="${WHATSAPP_BASE}" target="_blank" rel="noopener noreferrer" class="btn-shiny">
-            <span>Consultar perfumes no WhatsApp</span>
+            <span>WhatsApp</span>
           </a>
         </div>
       </div>
@@ -181,42 +179,49 @@ function renderCatalog(categories: CategoryItem[]): void {
       <section class="category-section" id="categoria-${escapeHtml(cat.slug)}">
         <div class="category-header">
           <h3 class="category-title">${escapeHtml(cat.name)}</h3>
-          ${cat.subtitle ? `<p class="category-subtitle">${escapeHtml(cat.subtitle)}</p>` : ''}
         </div>
-        <div class="product-strip" role="list" aria-label="${escapeHtml(cat.name)}">
-          ${cat.products
-            .map((p) => {
-              const thumbUrl = p.images[0]?.url || '/assets/logo-kissia.webp';
-              return `
-                <button
-                  type="button"
-                  class="product-card"
-                  role="listitem"
-                  data-product-id="${escapeHtml(p.id)}"
-                  aria-label="${escapeHtml(p.brand)} ${escapeHtml(p.name)} — ${escapeHtml(formatBRL(p.priceCents))}"
-                >
-                  <div class="product-thumb-wrap">
-                    <img
-                      src="${escapeHtml(thumbUrl)}"
-                      alt="${escapeHtml(p.brand)} ${escapeHtml(p.name)}"
-                      width="300"
-                      height="400"
-                      loading="lazy"
-                      decoding="async"
-                      class="product-thumb"
-                    />
-                  </div>
-                  <p class="product-brand">${escapeHtml(p.brand)}</p>
-                  <h4 class="product-name">${escapeHtml(p.name)}</h4>
-                  <p class="product-price">${escapeHtml(formatBRL(p.priceCents))}</p>
-                  <div class="product-sizes">
-                    ${p.sizes.map((s) => `<span class="size-chip">${escapeHtml(s)}</span>`).join('')}
-                  </div>
-                </button>
-              `;
-            })
-            .join('')}
-        </div>
+        ${
+          cat.products.length === 0
+            ? `<div class="category-empty-action">
+                 <a href="${WHATSAPP_BASE}" target="_blank" rel="noopener noreferrer" class="btn-shiny">
+                   <span>WhatsApp</span>
+                 </a>
+               </div>`
+            : `<div class="product-strip" role="list" aria-label="${escapeHtml(cat.name)}">
+                ${cat.products
+                  .map((p) => {
+                    const thumbUrl = p.images[0]?.url || '/assets/logo-kissia.webp';
+                    return `
+                      <button
+                        type="button"
+                        class="product-card"
+                        role="listitem"
+                        data-product-id="${escapeHtml(p.id)}"
+                        aria-label="${escapeHtml(p.brand)} ${escapeHtml(p.name)} — ${escapeHtml(formatBRL(p.priceCents))}"
+                      >
+                        <div class="product-thumb-wrap">
+                          <img
+                            src="${escapeHtml(thumbUrl)}"
+                            alt="${escapeHtml(p.brand)} ${escapeHtml(p.name)}"
+                            width="300"
+                            height="400"
+                            loading="lazy"
+                            decoding="async"
+                            class="product-thumb"
+                          />
+                        </div>
+                        <p class="product-brand">${escapeHtml(p.brand)}</p>
+                        <h4 class="product-name">${escapeHtml(p.name)}</h4>
+                        <p class="product-price">${escapeHtml(formatBRL(p.priceCents))}</p>
+                        <div class="product-sizes">
+                          ${p.sizes.map((s) => `<span class="size-chip">${escapeHtml(s)}</span>`).join('')}
+                        </div>
+                      </button>
+                    `;
+                  })
+                  .join('')}
+              </div>`
+        }
       </section>
     `
     )
@@ -258,7 +263,8 @@ function openProductModal(product: ProductItem): void {
   brand.textContent = product.brand;
   title.textContent = product.name;
   price.textContent = formatBRL(product.priceCents);
-  desc.textContent = product.description || 'Perfume importado selecionado pela Kissia Perfumes.';
+  desc.textContent = product.description || '';
+  desc.hidden = !product.description;
   sizeErr.hidden = true;
   shipResult.innerHTML = '';
 
@@ -301,7 +307,7 @@ async function refreshCartServerQuote(): Promise<void> {
 
   if (entries.length === 0) {
     lastVerifiedCart = null;
-    itemsWrap.innerHTML = '<p style="color:var(--black-soft);">Seu pedido ainda está vazio.</p>';
+    itemsWrap.innerHTML = '<p style="color:var(--white-soft);">Pedido vazio.</p>';
     totalsWrap.innerHTML = '';
     shipWrap.innerHTML = '';
     sendBtn.disabled = true;
@@ -309,7 +315,7 @@ async function refreshCartServerQuote(): Promise<void> {
   }
 
   sendBtn.disabled = false;
-  itemsWrap.innerHTML = '<p style="color:var(--black-soft);">Conferindo valores no servidor...</p>';
+  itemsWrap.innerHTML = '<p style="color:var(--white-soft);">Conferindo...</p>';
 
   const payload: {
     items: CartEntry[];
@@ -400,7 +406,7 @@ async function refreshCartServerQuote(): Promise<void> {
 
   totalsWrap.innerHTML = `
     <div class="cart-total-row">
-      <span>Subtotal dos perfumes</span>
+      <span>Subtotal</span>
       <strong>${escapeHtml(formatBRL(data.itemsSubtotalCents))}</strong>
     </div>
     ${
@@ -412,7 +418,7 @@ async function refreshCartServerQuote(): Promise<void> {
         : ''
     }
     <div class="cart-total-row cart-total-grand">
-      <span>Total geral</span>
+      <span>Total</span>
       <strong>${escapeHtml(formatBRL(data.grandTotalCents))}</strong>
     </div>
   `;
@@ -637,9 +643,9 @@ function initMotion(reducedMotion: boolean): void {
   const heroItems = document.querySelectorAll('.reveal-hero');
   gsap.from(heroItems, {
     opacity: 0,
-    y: reducedMotion ? 0 : 22,
+    y: reducedMotion ? 0 : 20,
     duration: 0.7,
-    stagger: 0.09,
+    stagger: 0.08,
     ease: 'power3.out',
     clearProps: 'transform,opacity',
   });
@@ -647,46 +653,17 @@ function initMotion(reducedMotion: boolean): void {
   document.querySelectorAll<HTMLElement>('.reveal-section').forEach((el) => {
     gsap.from(el, {
       opacity: 0,
-      y: reducedMotion ? 0 : 24,
+      y: reducedMotion ? 0 : 20,
       duration: 0.65,
       ease: 'power2.out',
       clearProps: 'transform,opacity',
       scrollTrigger: {
         trigger: el,
-        start: 'top 86%',
+        start: 'top 88%',
         once: true,
       },
     });
   });
-
-  // Progressive Light Rail
-  const flowEl = document.getElementById('progressive-flow');
-  const railFill = document.getElementById('flow-rail-fill');
-  const steps = document.querySelectorAll<HTMLElement>('.flow-step');
-
-  if (flowEl && railFill && steps.length > 0) {
-    if (reducedMotion) {
-      railFill.style.transform = 'scaleY(1)';
-      steps.forEach((s) => s.classList.add('is-lit'));
-    } else {
-      gsap.to(railFill, {
-        scaleY: 1,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: flowEl,
-          start: 'top 72%',
-          end: 'bottom 68%',
-          scrub: 0.4,
-          onUpdate: (self) => {
-            steps.forEach((step, idx) => {
-              const threshold = idx / steps.length;
-              step.classList.toggle('is-lit', self.progress >= threshold);
-            });
-          },
-        },
-      });
-    }
-  }
 }
 
 async function bootstrap(): Promise<void> {
@@ -711,7 +688,7 @@ async function bootstrap(): Promise<void> {
       return;
     }
   } catch {
-    // Render graceful empty fallback
+    // Render graceful fallback
   }
   renderCatalog([]);
 }
