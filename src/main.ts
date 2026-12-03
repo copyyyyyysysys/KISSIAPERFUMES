@@ -149,79 +149,65 @@ function renderShippingFallback(container: HTMLElement, message: string, whatsap
   `;
 }
 
-function renderCatalog(categories: CategoryItem[]): void {
+function renderCatalog(categories: CategoryItem[], reducedMotion: boolean): void {
   const root = document.getElementById('catalog-categories');
   if (!root) return;
 
   productsById.clear();
-  for (const cat of categories) {
+  const activeCategories = categories.filter((c) => c.products.length > 0);
+  for (const cat of activeCategories) {
     for (const p of cat.products) {
       productsById.set(p.id, p);
     }
   }
 
-  if (categories.length === 0) {
-    root.innerHTML = `
-      <div class="container">
-        <div class="category-empty-action">
-          <a href="${WHATSAPP_BASE}" target="_blank" rel="noopener noreferrer" class="btn-shiny">
-            <span>WhatsApp</span>
-          </a>
-        </div>
-      </div>
-    `;
+  if (activeCategories.length === 0) {
+    root.innerHTML = '';
+    ScrollTrigger.refresh();
     return;
   }
 
-  root.innerHTML = categories
+  root.innerHTML = activeCategories
     .map(
       (cat) => `
-      <section class="category-section" id="categoria-${escapeHtml(cat.slug)}">
+      <section class="category-section scrub-section" id="categoria-${escapeHtml(cat.slug)}">
         <div class="category-header">
           <h3 class="category-title">${escapeHtml(cat.name)}</h3>
         </div>
-        ${
-          cat.products.length === 0
-            ? `<div class="category-empty-action">
-                 <a href="${WHATSAPP_BASE}" target="_blank" rel="noopener noreferrer" class="btn-shiny">
-                   <span>WhatsApp</span>
-                 </a>
-               </div>`
-            : `<div class="product-strip" role="list" aria-label="${escapeHtml(cat.name)}">
-                ${cat.products
-                  .map((p) => {
-                    const thumbUrl = p.images[0]?.url || '/assets/logo-kissia.webp';
-                    return `
-                      <button
-                        type="button"
-                        class="product-card"
-                        role="listitem"
-                        data-product-id="${escapeHtml(p.id)}"
-                        aria-label="${escapeHtml(p.brand)} ${escapeHtml(p.name)} — ${escapeHtml(formatBRL(p.priceCents))}"
-                      >
-                        <div class="product-thumb-wrap">
-                          <img
-                            src="${escapeHtml(thumbUrl)}"
-                            alt="${escapeHtml(p.brand)} ${escapeHtml(p.name)}"
-                            width="300"
-                            height="400"
-                            loading="lazy"
-                            decoding="async"
-                            class="product-thumb"
-                          />
-                        </div>
-                        <p class="product-brand">${escapeHtml(p.brand)}</p>
-                        <h4 class="product-name">${escapeHtml(p.name)}</h4>
-                        <p class="product-price">${escapeHtml(formatBRL(p.priceCents))}</p>
-                        <div class="product-sizes">
-                          ${p.sizes.map((s) => `<span class="size-chip">${escapeHtml(s)}</span>`).join('')}
-                        </div>
-                      </button>
-                    `;
-                  })
-                  .join('')}
-              </div>`
-        }
+        <div class="product-strip" role="list" aria-label="${escapeHtml(cat.name)}">
+          ${cat.products
+            .map((p) => {
+              const thumbUrl = p.images[0]?.url || '/assets/logo-kissia.webp';
+              return `
+                <button
+                  type="button"
+                  class="product-card"
+                  role="listitem"
+                  data-product-id="${escapeHtml(p.id)}"
+                  aria-label="${escapeHtml(p.brand)} ${escapeHtml(p.name)} — ${escapeHtml(formatBRL(p.priceCents))}"
+                >
+                  <div class="product-thumb-wrap">
+                    <img
+                      src="${escapeHtml(thumbUrl)}"
+                      alt="${escapeHtml(p.brand)} ${escapeHtml(p.name)}"
+                      width="300"
+                      height="400"
+                      loading="lazy"
+                      decoding="async"
+                      class="product-thumb"
+                    />
+                  </div>
+                  <p class="product-brand">${escapeHtml(p.brand)}</p>
+                  <h4 class="product-name">${escapeHtml(p.name)}</h4>
+                  <p class="product-price">${escapeHtml(formatBRL(p.priceCents))}</p>
+                  <div class="product-sizes">
+                    ${p.sizes.map((s) => `<span class="size-chip">${escapeHtml(s)}</span>`).join('')}
+                  </div>
+                </button>
+              `;
+            })
+            .join('')}
+        </div>
       </section>
     `
     )
@@ -237,6 +223,7 @@ function renderCatalog(categories: CategoryItem[]): void {
     });
   });
 
+  bindScrubSections(root, reducedMotion);
   ScrollTrigger.refresh();
 }
 
@@ -482,7 +469,6 @@ function initInteractions(): void {
     }
   });
 
-  // Comprar agora (direct WhatsApp with required size)
   document.getElementById('modal-buy-now-btn')?.addEventListener('click', () => {
     if (!activeModalProduct) return;
     const sizeErr = document.getElementById('modal-size-error');
@@ -499,7 +485,6 @@ function initInteractions(): void {
     window.open(`${WHATSAPP_BASE}?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
   });
 
-  // Adicionar ao pedido (cart)
   document.getElementById('modal-add-cart-btn')?.addEventListener('click', () => {
     if (!activeModalProduct) return;
     const sizeErr = document.getElementById('modal-size-error');
@@ -521,7 +506,6 @@ function initInteractions(): void {
     openCartDrawer();
   });
 
-  // CEP formatting
   const modalCepInput = document.getElementById('modal-cep-input') as HTMLInputElement | null;
   const cartCepInput = document.getElementById('cart-cep-input') as HTMLInputElement | null;
   modalCepInput?.addEventListener('input', () => {
@@ -531,7 +515,6 @@ function initInteractions(): void {
     cartCepInput.value = formatCepMask(cartCepInput.value);
   });
 
-  // Modal Shipping quote
   document.getElementById('modal-shipping-form')?.addEventListener('submit', async (e) => {
     e.preventDefault();
     if (!activeModalProduct || !modalCepInput) return;
@@ -590,7 +573,6 @@ function initInteractions(): void {
     }
   });
 
-  // Cart Shipping quote
   document.getElementById('cart-shipping-form')?.addEventListener('submit', (e) => {
     e.preventDefault();
     if (!cartCepInput) return;
@@ -599,7 +581,6 @@ function initInteractions(): void {
     void refreshCartServerQuote();
   });
 
-  // Send single WhatsApp message for entire cart
   document.getElementById('cart-whatsapp-btn')?.addEventListener('click', async () => {
     await refreshCartServerQuote();
     if (!lastVerifiedCart || lastVerifiedCart.items.length === 0) return;
@@ -626,12 +607,40 @@ function initInteractions(): void {
   });
 }
 
+function bindScrubSections(scope: ParentNode, reducedMotion: boolean): void {
+  scope.querySelectorAll<HTMLElement>('.scrub-section').forEach((section) => {
+    if (section.dataset.scrubBound === '1') return;
+    section.dataset.scrubBound = '1';
+
+    gsap.fromTo(
+      section,
+      {
+        opacity: 0.15,
+        y: reducedMotion ? 0 : 36,
+      },
+      {
+        opacity: 1,
+        y: 0,
+        ease: 'none',
+        clearProps: 'transform,opacity',
+        scrollTrigger: {
+          trigger: section,
+          start: 'top 94%',
+          end: 'top 56%',
+          scrub: reducedMotion ? false : 0.6,
+          once: reducedMotion,
+        },
+      }
+    );
+  });
+}
+
 function initMotion(reducedMotion: boolean): void {
   gsap.ticker.lagSmoothing(0);
 
   if (!reducedMotion) {
     const lenis = new Lenis({
-      duration: 1.05,
+      duration: 1.1,
       smoothWheel: true,
     });
     lenis.on('scroll', ScrollTrigger.update);
@@ -640,41 +649,49 @@ function initMotion(reducedMotion: boolean): void {
     });
   }
 
-  const heroItems = document.querySelectorAll('.reveal-hero');
-  gsap.from(heroItems, {
-    opacity: 0,
-    y: reducedMotion ? 0 : 20,
-    duration: 0.7,
-    stagger: 0.08,
-    ease: 'power3.out',
-    clearProps: 'transform,opacity',
-  });
-
-  document.querySelectorAll<HTMLElement>('.reveal-section').forEach((el) => {
-    gsap.from(el, {
+  // Hero sequential entrance: logo -> title -> supporting phrase -> primary button
+  const heroTl = gsap.timeline({ defaults: { ease: 'power3.out', clearProps: 'transform,opacity' } });
+  heroTl
+    .from('.hero-seq-logo', {
       opacity: 0,
-      y: reducedMotion ? 0 : 20,
+      scale: reducedMotion ? 1 : 0.92,
+      y: reducedMotion ? 0 : 18,
       duration: 0.65,
-      ease: 'power2.out',
-      clearProps: 'transform,opacity',
-      scrollTrigger: {
-        trigger: el,
-        start: 'top 88%',
-        once: true,
+    })
+    .from(
+      '.hero-seq-title',
+      {
+        opacity: 0,
+        y: reducedMotion ? 0 : 18,
+        duration: 0.55,
+        stagger: 0.08,
       },
-    });
-  });
+      '-=0.35'
+    )
+    .from(
+      '.hero-seq-support',
+      {
+        opacity: 0,
+        y: reducedMotion ? 0 : 14,
+        duration: 0.5,
+      },
+      '-=0.3'
+    )
+    .from(
+      '.hero-seq-cta',
+      {
+        opacity: 0,
+        y: reducedMotion ? 0 : 12,
+        duration: 0.45,
+      },
+      '-=0.25'
+    );
+
+  bindScrubSections(document, reducedMotion);
 }
 
 async function bootstrap(): Promise<void> {
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const heroCanvas = document.getElementById('three-hero-canvas') as HTMLCanvasElement | null;
-  if (heroCanvas && !reducedMotion) {
-    void import('./threeHero').then(({ initHeroThree }) => {
-      initHeroThree(heroCanvas, reducedMotion);
-    });
-  }
-
   updateCartBadge(loadCart());
   initInteractions();
   initMotion(reducedMotion);
@@ -684,13 +701,13 @@ async function bootstrap(): Promise<void> {
     if (res.ok) {
       const data = (await res.json()) as { categories: CategoryItem[] };
       catalogCategories = data.categories || [];
-      renderCatalog(catalogCategories);
+      renderCatalog(catalogCategories, reducedMotion);
       return;
     }
   } catch {
-    // Render graceful fallback
+    // Graceful fallback
   }
-  renderCatalog([]);
+  renderCatalog([], reducedMotion);
 }
 
 void bootstrap();

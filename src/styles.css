@@ -3,7 +3,7 @@
   --black-elevated: #0d0a06;
   --white-blend: #f7f3ea;
   --white-soft: rgba(247, 243, 234, 0.78);
-  --white-muted: rgba(247, 243, 234, 0.56);
+  --white-muted: rgba(247, 243, 234, 0.58);
   --gold-main: #c99d4e;
   --gold-bright: #e6c47a;
   --gold-glint: #fff2c6;
@@ -82,7 +82,7 @@ button {
   max-width: 1280px;
   margin: 0 auto;
   border-radius: 9999px;
-  background: rgba(7, 5, 3, 0.78);
+  background: rgba(7, 5, 3, 0.82);
   backdrop-filter: blur(12px);
   border: 1px solid var(--gold-line);
 }
@@ -212,10 +212,6 @@ button {
   color: var(--gold-bright);
 }
 
-.desktop-only-cta {
-  display: none !important;
-}
-
 @media (min-width: 768px) {
   .site-header {
     top: 14px;
@@ -247,22 +243,17 @@ button {
   .menu-toggle {
     display: none;
   }
-
-  .desktop-only-cta {
-    display: inline-flex !important;
-  }
 }
 
-/* Mobile Fullscreen Menu */
+/* Mobile Fullscreen Menu corrigido: sem espaço vazio no topo/meio, itens centralizados, 44px touch target */
 .mobile-menu {
   position: fixed;
   inset: 0;
   z-index: 60;
   background: var(--black-bg);
-  padding: 20px;
+  padding: 16px 20px 28px;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
   visibility: hidden;
   opacity: 0;
   pointer-events: none;
@@ -279,38 +270,69 @@ button {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-bottom: 16px;
+  gap: 12px;
+  padding-bottom: 14px;
   border-bottom: 1px solid var(--gold-line);
+  flex-shrink: 0;
+}
+
+.mobile-menu-brand-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
 }
 
 .mobile-menu-brand {
-  font-size: 1.2rem;
+  font-size: 1.05rem;
   font-weight: 700;
   color: var(--gold-bright);
 }
 
-.mobile-menu-links {
+.mobile-close-btn {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+}
+
+.mobile-menu-center {
+  flex: 1;
   display: flex;
   flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  text-align: center;
+  padding: 20px 0;
+}
+
+.mobile-menu-links {
+  width: 100%;
+  max-width: 320px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   gap: 18px;
-  padding: 24px 0;
 }
 
 .mobile-nav-link {
-  font-size: 1.5rem;
+  width: 100%;
+  font-size: 1.4rem;
   font-weight: 700;
   color: var(--white-blend);
-  padding: 8px 0;
+  padding: 10px 0;
   border-bottom: 1px solid var(--gold-line);
+  text-align: center;
 }
 
-.mobile-menu-footer {
+.mobile-menu-actions {
+  width: 100%;
+  max-width: 320px;
   display: flex;
   flex-direction: column;
   gap: 12px;
 }
 
-/* Botões principais com shiny sweep glow em dourado */
+/* Botões principais dourados com shiny sweep glow */
 .btn-shiny {
   position: relative;
   display: inline-flex;
@@ -318,12 +340,12 @@ button {
   justify-content: center;
   gap: 10px;
   min-height: 46px;
-  padding: 12px 24px;
+  padding: 12px 26px;
   border-radius: 9999px;
   background: linear-gradient(135deg, var(--gold-glint) 0%, var(--gold-bright) 38%, var(--gold-main) 72%, var(--gold-deep) 100%);
   color: var(--black-bg);
   border: 1px solid var(--gold-glint);
-  font-size: 0.92rem;
+  font-size: 0.94rem;
   font-weight: 700;
   letter-spacing: 0.01em;
   overflow: hidden;
@@ -359,19 +381,13 @@ button {
   transform: scale(0.98);
 }
 
-.desktop-only-cta.btn-shiny {
-  min-height: 36px;
-  padding: 6px 16px;
-  font-size: 0.84rem;
-}
-
 .btn-outline {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-height: 46px;
-  padding: 12px 22px;
+  min-height: 44px;
+  padding: 10px 22px;
   border-radius: 9999px;
   background: transparent;
   color: var(--gold-bright);
@@ -396,112 +412,54 @@ button {
   width: 100%;
 }
 
-/* Hero Section */
+/* Hero Section com sequência vertical chamativa e um botão principal */
 .hero-section {
   position: relative;
-  padding: 102px 0 56px;
+  padding: 96px 0 60px;
   overflow: hidden;
   background: var(--black-bg);
 }
 
 @media (min-width: 768px) {
   .hero-section {
-    padding: 132px 0 80px;
+    padding: 124px 0 76px;
   }
-}
-
-.hero-canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 0;
 }
 
 .hero-aura {
   position: absolute;
-  top: -120px;
+  top: -100px;
   left: 50%;
   transform: translateX(-50%);
-  width: 640px;
-  height: 640px;
+  width: 560px;
+  height: 560px;
   border-radius: 9999px;
   background: radial-gradient(circle, rgba(201, 157, 78, 0.14) 0%, transparent 68%);
   pointer-events: none;
   z-index: 0;
 }
 
-.hero-grid {
+.hero-stack {
   position: relative;
   z-index: 1;
-  display: grid;
-  grid-template-columns: 1fr;
-  align-items: center;
-  text-align: center;
-  gap: 34px;
-}
-
-@media (min-width: 900px) {
-  .hero-grid {
-    grid-template-columns: 1.1fr 0.9fr;
-    gap: 48px;
-  }
-}
-
-.hero-copy {
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-}
-
-.hero-kicker {
-  margin: 0 0 12px;
-  font-size: 0.84rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--gold-bright);
-}
-
-.hero-title {
-  margin: 0 0 14px;
-  font-size: clamp(2.4rem, 6vw, 4.1rem);
-  font-weight: 700;
-  line-height: 1.08;
-  letter-spacing: -0.03em;
-  color: var(--gold-bright);
-  text-align: center;
-}
-
-.hero-subtitle {
-  margin: 0 0 26px;
-  max-width: 44ch;
-  font-size: clamp(1rem, 1.8vw, 1.14rem);
-  color: var(--white-blend);
-  text-align: center;
-}
-
-.hero-cta-row {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 12px;
+  gap: 24px;
 }
 
 .hero-visual {
   position: relative;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
 }
 
 .logo-halo {
   position: absolute;
-  width: 310px;
-  height: 310px;
+  width: 280px;
+  height: 280px;
   border-radius: 9999px;
   background: radial-gradient(circle, rgba(201, 157, 78, 0.28) 0%, transparent 70%);
   pointer-events: none;
@@ -509,8 +467,8 @@ button {
 
 .logo-bubble-frame {
   position: relative;
-  width: 220px;
-  height: 220px;
+  width: 204px;
+  height: 204px;
   border-radius: 9999px;
   border: 2px solid var(--gold-main);
   padding: 5px;
@@ -521,8 +479,8 @@ button {
 
 @media (min-width: 768px) {
   .logo-bubble-frame {
-    width: 280px;
-    height: 280px;
+    width: 252px;
+    height: 252px;
   }
 }
 
@@ -533,19 +491,50 @@ button {
   object-fit: cover;
 }
 
-.hero-origin-tag {
-  margin: 16px 0 0;
-  font-size: 0.86rem;
-  font-weight: 500;
-  color: var(--white-soft);
+.hero-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   text-align: center;
 }
 
-/* Títulos de seção 100% centralizados sem exceção */
+.hero-kicker {
+  margin: 0 0 8px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+}
+
+.hero-title {
+  margin: 0 0 12px;
+  font-size: clamp(2.25rem, 6vw, 3.85rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: var(--gold-bright);
+  text-align: center;
+}
+
+.hero-subtitle {
+  margin: 0 0 24px;
+  max-width: 44ch;
+  font-size: clamp(0.98rem, 1.8vw, 1.12rem);
+  color: var(--white-blend);
+  text-align: center;
+}
+
+.hero-cta-row {
+  display: flex;
+  justify-content: center;
+}
+
+/* Títulos e subtítulos de seção sempre centralizados */
 .section-header {
   text-align: center;
   max-width: 680px;
-  margin: 0 auto 38px;
+  margin: 0 auto 36px;
 }
 
 .section-title {
@@ -565,7 +554,7 @@ button {
   text-align: center;
 }
 
-/* Catálogo & Categorias (fundo preto contínuo, sem caixas) */
+/* Catálogo & Categorias */
 .catalog-root {
   padding: 54px 0 72px;
   background: var(--black-bg);
@@ -574,7 +563,7 @@ button {
 .categories-stack {
   display: flex;
   flex-direction: column;
-  gap: 54px;
+  gap: 50px;
 }
 
 .category-section {
@@ -597,13 +586,6 @@ button {
   text-align: center;
 }
 
-.category-empty-action {
-  display: flex;
-  justify-content: center;
-  padding: 10px 16px 6px;
-}
-
-/* Faixa horizontal contínua sem empilhar no mobile, sem caixas/molduras */
 .product-strip {
   display: flex;
   flex-direction: row;
@@ -713,13 +695,7 @@ button {
   color: var(--white-soft);
 }
 
-.catalog-loading {
-  text-align: center;
-  color: var(--white-soft);
-  padding: 20px 0;
-}
-
-/* Footer */
+/* Footer com único botão WhatsApp */
 .site-footer {
   background: var(--black-bg);
   padding-bottom: 36px;
@@ -775,13 +751,13 @@ button {
   gap: 12px;
 }
 
-/* Modal & Cart Drawer (Preto premium + Dourado + Branco mesclado) */
+/* Modal & Cart Drawer */
 .modal-backdrop,
 .cart-drawer-backdrop {
   position: fixed;
   inset: 0;
   z-index: 80;
-  background: rgba(7, 5, 3, 0.78);
+  background: rgba(7, 5, 3, 0.82);
   backdrop-filter: blur(6px);
   display: flex;
   align-items: center;
@@ -809,7 +785,6 @@ button {
   border: 1px solid var(--gold-main);
   border-radius: 22px;
   padding: 20px;
-  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.75);
 }
 
 .modal-close {
@@ -817,6 +792,8 @@ button {
   top: 14px;
   right: 14px;
   z-index: 2;
+  width: 44px;
+  height: 44px;
 }
 
 .modal-grid {
